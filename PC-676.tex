@@ -1,0 +1,301 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.9in,top=0.94in,bottom=0.94in]{geometry}
+\usepackage[cmex10]{amsmath}\usepackage{amssymb,graphicx,xcolor,hyperref}
+\definecolor{sea}{HTML}{006B66}
+\definecolor{ink}{HTML}{163552}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Minimum work for prescribed Brownian traps}}
+\setlength\parindent{0pt}\setlength\parskip{5pt}
+\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}
+\setlength\abovedisplayshortskip{4pt}\setlength\belowdisplayshortskip{4pt}
+\raggedbottom
+\makeatletter
+\def\ps@note{\def\@oddhead{\small\color{sea}PHYSICS COMMONS\quad / \quad PC-676\hfil MINIMUM WORK}
+\def\@oddfoot{\small\color{ink}Research draft\quad / \quad December 2026\hfil\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{note}
+\newcommand{\hd}[1]{{\Large\bfseries\color{ink}#1\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{5pt}{\large\bfseries\color{sea}#1\par}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\J}{\mathcal J}
+\newcommand{\vol}{|\Lambda|}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\av}[1]{\langle #1\rangle}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\DeclareFontShape{OMS}{cmsy}{m}{n}{<->cmsy10}{}
+\begin{document}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dint}{\,\mathrm d}
+\newcommand{\R}{\mathbb R}
+{\huge\bfseries\color{ink}Minimum work for prescribed Brownian traps\par}
+{\large\color{sea}Monotonicity for anharmonic tilts and a second-order global search\par}
+
+A particle starts in thermal equilibrium. Its potential must end at a specified setting after a fixed time. Changing the setting instantly costs the potential difference at the particle's current position. The final particle distribution is free. We study deterministic protocols, including instantaneous jumps, as in \href{https://openrsi.foundation/openrsi-physics/\#commons/p/PC-676}{Physics Commons PC-676}.
+
+\sub{I. Every optimal tilt moves in one direction}
+In one dimension take $U(x,a)=V(x)-ax$ with $V''\ge m>0$ and polynomial growth of all derivatives. Allow $a$ in a compact interval containing the endpoint forces $i<f$. For any duration and amplitude a global minimizer exists. Every minimizer, up to changes on a time-null set, has a strictly increasing continuously differentiable interior and positive jumps at both endpoints. This includes $V(x)=x^2/2+g x^4$ for every $g>0$.
+
+The key identity expresses the optimal force as the mean of a past and a future average along the same Brownian path. Convexity makes both averages positive-weighted. This yields a global reduction to sorted schedules, bounds on the work, and a uniqueness test. For an anharmonic example we give an explicit protocol with work within $3.8\times10^{-8}$ of the global minimum and prove the optimum cannot be a straight ramp.
+
+\noindent\includegraphics[width=.95\linewidth]{tilt.pdf}
+
+{\small Example on pages 6--7. The curves show the explicit approximation. The shaded band encloses the exact optimum's deviation from its own interior chord.}
+
+\sub{II. Search for families without an ordering}
+For general smooth potentials under specified moment and derivative bounds, divide time into $N$ blocks. Visit each allowed control value at most once per block, optimizing the order and durations. For a finite menu, the error in optimal mean work is $O(N^{-2})$, even against measurable protocols switching arbitrarily quickly. For a box of controls, a mesh of width $\delta$ adds $O(\delta^2)$ under extra parameter regularity. The number of holds per block can grow with the grid. These rates are per block, and the search can be expensive.
+
+\sub{Status and reading guide}
+Pages 2--7 give the tilt theorem and worked example. Pages 8--10 give the general search and its assumptions. Page 11 constructs a minimizing limit and lists sources, earlier submissions and limitations. These are candidate partial results developed with OpenAI Codex. Independent review and a thorough novelty check are pending. There is no official machine checker for this entry.
+
+\newpage
+\hd{1\quad The work functional and existence}
+Absorb mobility $\mu$ into time, so the horizon is $H=\mu\tau$. Write $D=k_B T>0$. Assume $V$ smooth with all derivatives of polynomial growth, $V''\ge m>0$. The force takes values in a compact real interval $I$ containing $i<f$. Let
+\[
+ dX_t=(a(t)-V'(X_t))dt+\sqrt{2D}\,dB_t,\qquad
+ X_0\sim Z_i^{-1}e^{-(V(x)-ix)/D}\,dx .
+\]
+Here $i$ denotes a real initial force. Write $M_a(t)=\E X_t$, $M_0=\E X_0$, and $\Delta=f-i$. The endpoint values refer to $a(0-)=i$, $a(H+)=f$.
+
+For bounded variation controls the mean work is $-\int_{[0,H]} M_a(t)\,da(t)$, including endpoint jumps. Since the mean is absolutely continuous, integration by parts gives
+\[
+ W(a)=-\Delta M_0+\int_0^H(a(t)-f)\big(a(t)-\E V'(X_t)\big)dt. \tag{1}
+\]
+This also defines the extension to deterministic measurable controls. A setting-dependent additive constant $c(a)$ adds $c(f)-c(i)$ without changing the optimizer. Equilibration after the final jump costs no extra work.
+
+\sub{Compactness without a bound on switching rate}
+For a fixed continuous noise path subtract $\sqrt{2D}B_t$ from $X_t$. The resulting ordinary integral equation has an inward drift when the transformed position exceeds in absolute value the noise supremum plus a fixed constant. Indeed $V'$ is increasing and unbounded in both directions. Thus $\sup_t |X_t|$ is bounded by $|X_0|+2\sqrt{2D}\sup_t |B_t|+C_I$. All moments are finite uniformly in the protocol. Local existence and this bound give global existence.
+
+An infimizing sequence has a weakly convergent subsequence in $L^2[0,H]$, with interval-valued limit because the constraint set is closed and convex. The force primitives converge uniformly by pointwise weak convergence and equicontinuity. Under common noise and initial state, local Lipschitz continuity on the resulting pathwise compact interval and Gronwall give uniform convergence of positions. Dominated convergence gives uniform convergence of $\E V'(X_t)$. Every term of (1) passes to the limit except $\int a^2$, which is weakly lower semicontinuous. Hence a global minimizer exists.
+
+Any bounded competitor, even with no preassigned force bounds, lies in some compact interval containing the endpoints. Page 4 shows that an optimizer in each such interval lies between the endpoints. Hence enlarging the allowed interval never reduces the minimum.
+
+Decreasing endpoint forces follow by reflecting position, potential and force. If $i=f$, the argument on page 4 gives the constant force as the only minimizing representative almost everywhere.
+\newpage
+\hd{2\quad An identity for two temporal averages}
+For each path put $C_t=V''(X_t)$ and $P(s,t)=\exp[-\int_s^t C_r dr]$ for $s\le t$. Define
+\begin{align*}
+ Y_-(t)&=iP(0,t)+\int_0^t P(s,t)C_s a(s)ds,\\
+ Y_+(t)&=fP(t,H)+\int_t^H P(t,s)C_s a(s)ds .
+\end{align*}
+Both are averages with weights summing to one. They satisfy $Y_-'=C(a-Y_-)$ and $Y_+'=C(Y_+-a)$, with initial value $i$ and terminal value $f$, respectively.
+
+\sub{Equilibrium at the start determines the past term}
+For a smooth test function $g$ with polynomially bounded derivatives, define
+\[
+ R_t(g)=\E\big[(V'(X_t)-Y_-(t))g(X_t)-Dg'(X_t)\big].
+\]
+Initial equilibrium gives $R_0(g)=0$ by integration by parts. Writing $L_t=(a(t)-V')\partial_x+D\partial_x^2$, It\^o's rule gives
+\[
+                 \partial_t R_t(g)=R_t(L_t g-V''g).
+\]
+For example, the product contributes $2DV''g'$ from quadratic covariation. The derivative of $V'$ and the evolution of $Y_-$ together contribute $-V''(V'-Y_-)g+DV'''g$. These terms give the stated right side.
+
+For a step control, fix $t$ and use as test function at $s\le t$ the conditional expectation $g_s(x)=\E_{s,x}[P(s,t)g(X_t)]$. It solves the backward equation $\partial_s g_s=-(L_s-V'')g_s$ on each step. This follows from the Markov property and It\^o's rule on a short initial interval. Differentiation in $x$ is justified by the stochastic flow. Its first derivative is $P$, bounded by one. Higher derivatives solve linear equations with damping $V''$ and polynomially bounded sources made from lower derivatives. Page 2 gives polynomial moment bounds starting at any $x$. The same bounds apply to derivatives of $P$ by the chain rule. Thus $R_s(g_s)$ is constant across the steps, proving $R_t(g)=0$. Approximate a measurable control in $L^1$ by step controls. The pathwise integral equations and moment bounds pass the identity to the limit.
+
+\sub{Exact first variation}
+Thus $\E V'(X_t)=\E Y_-(t)$. For a bounded force variation $h$, the position variation is $\int_0^t P(s,t)h(s)ds$. This follows by differentiating the integral equation, with domination by $H\norm{h}_\infty$. Differentiate (1) and interchange the two time integrals to get
+\[
+ DW(a)[h]=2\int_0^H (a-S(a))h\,dt,\qquad
+ S(a)(t)=\tfrac12\E[Y_-(t)+Y_+(t)]. \tag{2}
+\]
+\newpage
+\hd{3\quad Why every optimal force is monotone}
+Since $S(a)$ takes values in $I$, use the admissible variation toward $S(a)$ at a global minimum. Equation (2) gives $-2\int(a-S(a))^2\ge0$. Thus $a=S(a)$ almost everywhere. Replace $a$ on null sets by this continuous representative, keeping the prescribed exterior settings. The argument below holds for every fixed point.
+
+\sub{First exclude overshoot}
+If the interior maximum exceeded $f$, averaging at that maximum would give a strictly smaller number. Indeed the initial and final values have positive weights on every path. The same reasoning excludes falling below $i$. Once $i\le a\le f$, the endpoint weights give $i<a(t)<f$ for $0\le t\le H$ including both one-sided limits when $i<f$. Thus both endpoint jumps are strictly positive.
+
+\sub{A comparison on one common Brownian path}
+Set $A(t)=\int_0^t C_s ds$. It is strictly increasing pathwise. On the interval $[0,A(H)]$ define $b(u)=a(A^{-1}(u))$. Extend by $i$ on the left and $f$ on the right. Change variables in the averages to obtain
+\[
+       Y_\pm(t)=\int_0^\infty e^{-r} b(A(t)\pm r)dr .
+\]
+Let $d=\max_{s\le t}(a(s)-a(t))$ on $[0,H]$. For $s\le t$ the difference of the two integrands at these times, with the same sign and shift $r$, is at most $d$. Crossing an endpoint cannot increase the maximal drop. For $r>A(H)$ the difference is zero. Consequently
+\[
+ S(a)(s)-S(a)(t)\le d\,(1-\E e^{-A(H)}) .
+\]
+The factor is strictly below one. Taking the maximum for a fixed point gives $d=0$. This argument compares two times under the same protocol and therefore needs no comparison between the laws of different protocols.
+
+\sub{Strict increase and regularity}
+The path averages now obey $Y_-(t)<a(t)<Y_+(t)$ by monotonicity and the strictly positive endpoint weights. The differential equations on page 3 and dominated convergence give
+\[
+      a'(t)=\tfrac12\E[C_t(Y_+(t)-Y_-(t))]>0 . \tag{3}
+\]
+The derivative is continuous up to one-sided endpoints. Thus the measurable minimizer is realized by a single $C^1$ interior segment between two jumps. A fixed point need not be assumed globally optimal for this deduction. Global existence was proved separately.
+
+The proof also covers $V(x)=g x^4$, $g>0$, where curvature vanishes only at the origin. The superlinear drift gives the same moment bound. The integrated curvature still increases strictly almost surely, since Brownian quadratic variation precludes a constant interval. At any fixed time $X_t$ has no atom at zero. Conditional on the noise the flow is strictly increasing in the independent, continuously distributed initial position, by its positive derivative $P(0,t)$. Thus (3) still gives strict increase.
+\newpage
+\hd{4\quad Computing the global solution}
+Work now in $[i,f]$. Let $M$ bound $\sup_{a,t}\E C_t$. For two force paths coupled by the same initial state and noise, let $L$ bound the expectation of the supremum of $|V'''|$ between the two positions at each time, uniformly in protocols and time. Both bounds exist by page 2. Uniform pointwise derivative bounds also suffice. Define
+\[
+                  Q=1-e^{-MH/2}+\tfrac12 L\Delta H^2 .
+\]
+Then $\norm{S(a)-S(b)}_\infty\le Q\norm{a-b}_\infty$. To see this, first change the input force at fixed path curvature. The average weight of interior times is at most $1-e^{-MH/2}$ by Jensen applied to the two endpoint weights. Next change the curvature while holding the input fixed. Subtraction of the two linear equations on page 3 bounds the change in each average by $\Delta\int |C^a-C^b|$ on its past or future interval. Convexity gives $|X_t^a-X_t^b|\le H\norm{a-b}_\infty$ by the scalar difference equation. These bounds give $Q$.
+
+If $Q<1$, iterate $a_{n+1}=S(a_n)$ starting anywhere in $[i,f]$. The unique fixed point is the global optimum by existence. For any proposed $b$,
+\[
+ \norm{b-a_*}_\infty\le\frac{\norm{b-S(b)}_\infty}{1-Q}.
+\]
+For any $Q$, integration of (2) on the segment from an optimum gives
+\[
+     0\le W(b)-W_*\le H(1+Q)\norm{b-a_*}_\infty^2. \tag{4}
+\]
+\sub{Global search when contraction fails}
+Split time into $N$ equal intervals. Use a force grid including the endpoints with maximum gap $\delta$. Minimize (1) over the nondecreasing words on the grid. The minimum exceeds $W_*$ by at most
+\[
+       H(1+Q)\left(\frac{M\Delta H}{4N}+\frac{\delta}{2}\right)^2 .
+\]
+Indeed round each midpoint sample of an optimizer to its nearest grid point with monotone tie breaking. Equation (3) bounds its slope by $M\Delta/2$. The minimum over the finite list is at least as good as this approximant. With $K$ grid values there are $\binom{N+K-1}{K-1}$ words. As the error tends to zero, subsequential limits of minimizing words in $L^1$ exist by bounded monotonicity. They are optimal by pathwise continuity and (1).
+
+For a word compute the mean positions at jumps by successive constant-control diffusion semigroups and sum the jump costs. The formula assumes exact work evaluation. A uniform evaluation error $\epsilon$ adds at most $2\epsilon$ to the guarantee on the selected word. Bounds on protocol discretization alone do not certify the semigroup solver. The same qualification applies to (5).
+\newpage
+\hd{5\quad An explicitly solvable approximation}
+Take $D=H=1$, $i=0$, $f=3$ and $V(x)=x^2/2+\epsilon(1-\cos x)$ with $\epsilon=1/100$. For the harmonic reference the optimal force is $a_0(t)=1+t$ on $[0,1]$. Then $Y_-^0=t$, $Y_+^0=2+t$. These verify (2) and contraction holds. The reference position is Gaussian with mean $t$ and variance one, by the linear stochastic equation. The anharmonic trap has a unique optimal force by page 5 with
+\[
+ Q=1-e^{-(1+\epsilon)/2}+3\epsilon/2<0.412 .
+\]
+Write $c=e^{-1/2}$, $B=c\sin(1)/3$, and define
+\[
+ h(t)=c\sin t-B(1+t),\qquad
+ \boxed{b(t)=1+t+\epsilon h(t).}
+\]
+Use the exterior settings 0 and 3. Since $h$ is increasing from $-B$ to $B$, the two jumps of this approximation have equal size $1-\epsilon B$. Equality of the exact jumps is not asserted.
+
+\sub{Why this correction cancels the first-order residual}
+Under $b$ put $C_t=1+\epsilon\cos X_t$. Subtract the harmonic equations for the two path averages and solve to obtain
+\begin{align*}
+ Y_-(t)-t&=\epsilon\int_0^t P(s,t)(C_s h(s)+\cos X_s)ds,\\
+ Y_+(t)-(2+t)&=\epsilon\int_t^1 P(t,s)(C_s h(s)-\cos X_s)ds .
+\end{align*}
+At reference values $C=1$ and $\E\cos X_s=c\cos s$. The two integrals without the prefactor then equal $h(t)+B$ and $h(t)-B$ respectively. Indeed $h'=c\cos t-B$, so these expressions satisfy the respective differential equations and zero boundary data. Their mean is $h(t)$.
+
+\sub{A uniform estimate on the nonlinear remainder}
+Couple the initial positions by equal quantiles. The perturbed Gibbs density divided by a Gaussian density of mean $+\epsilon$ and unit variance is decreasing, since the log-ratio derivative is $-\epsilon(1+\sin x)$. Relative to mean $-\epsilon$ it is increasing. By single crossing of normalized densities, the two initial positions differ by at most $\epsilon$.
+
+With common Brownian noise the position difference $z$ obeys $z'=-z+\epsilon(h-\sin X)$, so $|z|\le\epsilon(1+B)$. Also $|P(s,t)-e^{s-t}|\le\epsilon(t-s)$. Thus the error in each expected integrand above is at most
+$\epsilon[(1+B)|t-s|+1+2B]$. In both integrals combined $\int_0^1|s-t|ds\le1/2$. This gives $\norm{S(b)-b}_\infty\le\epsilon^2(3+5B)/4$.
+\newpage
+\hd{6\quad Certified work and observable curvature}
+Set $E=\epsilon^2(3+5B)/[4(1-Q)]$. The residual test and (4) give
+\[
+   \norm{b-a_*}_\infty\le E<0.000164,\qquad
+   0\le W(b)-W_*\le(1+Q)E^2<3.8\times10^{-8}.
+\]
+This loss bound compares the explicit protocol with the exact global optimum. It is much smaller than the uncertainty in the absolute work calculated below.
+
+\sub{The optimal interior is genuinely nonlinear}
+Here $a_*(0),a_*(1)$ denote one-sided interior values. The linear part of $b$ cancels in a midpoint comparison. The exact force satisfies
+\[
+ a_*(1/2)-\frac{a_*(0)+a_*(1)}2
+ \ge\epsilon c\big[\sin(1/2)-\tfrac12\sin1\big]-2E
+ >0.000028 .
+\]
+Thus a straight harmonic ramp cannot be exact. Both optimal jumps lie in $[1-\epsilon B-E,1-\epsilon B+E]$.
+
+\sub{Absolute work in units of thermal energy}
+Run $a_0$ in the perturbed trap. Equation (1) and the past-average formula give
+\[
+ W(a_0)=-3/2+\epsilon\int_0^1(2-t)\int_0^t \E[P(s,t)\cos X_s]ds\,dt .
+\]
+The initial mean is zero by symmetry. At reference values the double integral equals $c(1-\cos1)$, since $\int_s^1(2-t)e^{s-t}dt=1-s$. Now the coupled position error is at most $\epsilon$, and replacing the integrand inside the expectation costs at most $\epsilon(1+t-s)$. Integrating this bound with weight $2-t$ gives $7\epsilon/8$.
+
+Putting $w=-3/2+\epsilon c(1-\cos1)$, use (4) and $\norm{a_0-a_*}_\infty\le E+\epsilon B$ to conclude
+\[
+ w-7\epsilon^2/8-(1+Q)(E+\epsilon B)^2\le W_*\le w+7\epsilon^2/8 ,
+ \qquad \boxed{-1.497305<W_*<-1.497124.}
+\]
+Negative work means extraction under the specified energy convention. Adding a force-dependent offset to the trap changes this number by the endpoint difference, without changing the protocol or its loss bound.
+
+A separate Fokker--Planck calculation gives $W(b)\simeq-1.4972091$ on the finest mesh. This is a numerical cross-check without certified discretization error.
+
+All displayed decimal inequalities in the example can be checked by exact rational arithmetic using alternating Taylor enclosures for sine, cosine and the decaying exponential. The included script checks these inequalities independently of any stochastic simulation.
+\newpage
+\hd{7\quad A second-order search for general traps}
+This independent construction does not require a tilt or convexity. Positions may be multidimensional. Use rescaled time as on page 2, a compact control set $\mathcal A$, and deterministic measurable schedules. Write
+\[
+ L_a=D\nabla^2-\nabla U_a\cdot\nabla,\qquad r_a=-L_a U_a,\qquad
+ B_a g=L_a g+r_a .
+\]
+Here $\nabla^2$ denotes the Laplacian. With initial equilibrium at $i$, It\^o's formula and telescoping across jumps give
+\[
+ W(a)=\E\left[U_f(X_H)-U_i(X_0)+\int_0^H r_{a(t)}(X_t)dt\right].
+\]
+Use this extension at measurable controls. It agrees with the given work for piecewise smooth protocols. Let $g(x)$ denote the expected terminal $U_f$ plus remaining integrated $r$ for any fixed future schedule started at $x$ at a block's end.
+
+\sub{Uniform constants}
+Assume the controlled processes are nonexplosive and have the integrability and smoothness for the iterated Dynkin formulas below. Uniformly over future schedules, all control values and all reachable laws of $X$ before or inside the preceding block, assume
+\[
+  \E |L_a B_b g(X)|\le C_2,\qquad
+  \E |L_a L_b B_c g(X)|\le C_3 .
+\]
+For a menu of $m$ values no parameter smoothness is needed. For a continuum, take a finite mesh $v_1,\ldots,v_m$ and measurable weights $p_j(a)\ge0$ summing to one. Require uniform expected absolute interpolation errors at most $E_1,E_2$, respectively, for
+\[
+ B_a g-\sum_j p_j(a)B_{v_j}g,\qquad
+ L_a B_b g-\sum_{j,k}p_j(a)p_k(b)L_{v_j} B_{v_k}g.
+\]
+For a finite menu use unit weights and zero errors. Page 10 gives sufficient regularity conditions.
+
+\sub{A finite minimization with an explicit error}
+Use $N$ equal time blocks of length $l=H/N$. Within each block enumerate permutations of the $m$ settings, assigning nonnegative durations summing to $l$ in multiples of $l/K$. Zero durations are allowed. Let $W_{N,K}$ be the smallest mean work in this finite list and $W_*$ the measurable infimum. Then
+\[
+ \boxed{0\le W_{N,K}-W_*\le
+  H\left[E_1+\frac{l E_2}{2}+\frac{l^2 C_3}{3}
+                    +\frac{l m^2 C_2}{2K^2}\right].} \tag{5}
+\]
+For instance $K=\lceil m\sqrt{N}\rceil$ makes the last term second order in $1/N$. This is a rate in the number of blocks. The finer time lattice has $NK$ slots.
+\newpage
+\hd{8\quad Preserving the order of two settings}
+Fix the past and future of a block, shifting its start to time zero. Let $X$ have the law at that start. The block cost with continuation $g$ equals
+\begin{align*}
+  \E g(X)&+\int_0^l \E B_{a(t)}g(X)dt\\
+    &+\int_{0<s<t<l}\E L_{a(s)} B_{a(t)}g(X)\,ds\,dt+R,
+   \qquad |R|\le C_3 l^3/6 .
+\end{align*}
+Indeed integrate Dynkin's formula first for $g$, then for $B_{a(t)}g$ at fixed $t$, then for $L_{a(s)} B_{a(t)}g$ at fixed $s,t$. The triple integral evaluates the third operator expression along the actual process. No time derivative of the schedule occurs.
+
+Replace the first and second integrands by the mesh interpolants. This costs at most $l E_1+l^2 E_2/2$. Write $p_j(t)=p_j(a(t))$, $d_j=\int_0^l p_j(t)dt$. Omit zero $d_j$. For each remaining label draw an independent time $T_j$ with density $p_j(t)/d_j$, and sort the labels by these times.
+
+\sub{One hold per label suffices in expectation}
+Give label $j$ a single hold of length $d_j$ in the sampled order. The first-order coefficient is $d_j$. The expected second-order coefficient for two distinct labels $j,k$ is
+\[
+ d_jd_k\Pr(T_j<T_k)=\int_{0<s<t<l}p_j(s)p_k(t)\,ds\,dt .
+\]
+The coefficient for two equal labels is $d_j^2/2$, exactly the corresponding interpolated integral by symmetry. Thus chronological products are matched even when the generators do not commute. The randomization is a proof of existence of a deterministic schedule.
+
+\sub{Rounding without introducing first-order bias}
+Condition on the permutation. In units $l/K$, round each cumulative duration $u$ to $\lfloor u+Z\rfloor$ using one common uniform $Z\in[0,1)$. This leaves the ends $0,K$ fixed and preserves order. Taking successive differences gives unbiased durations $\widehat d_j$ with error at most $l/K$ each. The conditional expected second-order error for any product is a covariance bounded in modulus by $(l/K)^2$. There are at most $m(m-1)/2$ ordered distinct-label terms for the fixed order, and $m$ diagonal terms with weight $1/2$.
+
+The two remainders cost $C_3 l^3/3$. Some deterministic rounded block is at least as good as the average. Replace one block at a time, using the new past law and original future each time. Add the bounds over $N$ blocks and take an infimizing sequence of initial schedules to obtain (5).
+\newpage
+\hd{9\quad When the general estimate applies}
+\sub{A sufficient class on Euclidean space}
+Suppose $U_a$ is smooth in position with derivatives of polynomial growth uniformly over $\mathcal A$, including $U_a$ itself. Require $\operatorname{Hess}_x U_a\ge -c I$ in the sense of quadratic forms, uniformly in $x,a$. Here the notation denotes the Hessian matrix. Assume measurable dependence on $a$, an initial Gibbs distribution with all polynomial moments, and confining endpoint potentials. This class permits nonconvex polynomial double wells with a common lower Hessian bound.
+
+For clarity, the drift $b_a=-\nabla U_a$ has symmetric derivative bounded above by $c I$. Subtract the continuous Brownian displacement $Z_t$ from the solution and write $Y=X-Z$. Then
+\[
+ Y\cdot b_a(Y+Z)\le c|Y|^2+|Y|\,|b_a(Z)|.
+\]
+Gronwall bounds the position supremum by a polynomial in the initial norm and the Brownian supremum, uniformly in schedules. Thus every required moment exists and there is no explosion. The derivative of the flow from any intermediate time has norm at most $e^{c H}$ (take $c\ge0$). Differentiating the drift equation repeatedly gives the same linear homogeneous part with source terms polynomially bounded in position and lower flow derivatives. Iteration bounds their moments polynomially in initial position, uniformly in the future schedule.
+
+Apply the chain rule to $U_f$ and the integrated $r$ to obtain polynomial bounds for $g$ and its derivatives through order six. The three generator applications then give uniform finite $C_2,C_3$. Localization followed by these moment bounds justifies Dynkin's formula and the integral exchanges. This reasoning gives a recipe for bounding the constants, which can be large.
+
+\sub{Gridding the control set}
+For a box use multilinear interpolation on rectangular cells of Euclidean diameter $\delta$. Assume all needed spatial derivatives and their first two parameter derivatives have uniform polynomial bounds. The weighted vertex average reproduces $a$. Taylor expansion of $B_a g$ cancels the linear term. For $L_a B_b g$ use independent vertex choices in the two arguments, reproducing $(a,b)$. Expected absolute errors are bounded by constants times $\delta^2$. A compact nonconvex menu with a nearest-neighbor net gives $O(\delta)$ instead under uniform Lipschitz bounds. No interpolated potential needs to be physically available.
+
+Refining the grids gives an explicit minimizing sequence with values tending to $W_*$. This does not assert existence of an ordinary minimizer for every family. In particular the method treats constraints on the available settings, but does not impose a speed or switching-count limit. It assumes constant mobility and a common diffusion coefficient.
+\newpage
+\hd{10\quad The minimizing limit and earlier work}
+\sub{What is meant by a limiting protocol?}
+Assume the Euclidean hypotheses on page 10, compact metric control set, and joint continuity of $b_a(x),r_a(x)$. Identify a schedule with the measure $dt\,\delta_{a(t)}(da)$. Any sequence of grid minimizers with vanishing bound (5) has a weakly converging subsequence on the compact time-control space. Disintegration of the limit gives $dt\,\nu_t(da)$ with probability measures $\nu_t$. Use drift $\int b_a(x)\nu_t(da)$ and running cost $\int r_a(x)\nu_t(da)$. In particular the running cost must be averaged separately.
+
+To check convergence, couple all particles by the same initial state and Brownian path. Along the limit position, integrated drift converges on each time interval by weak convergence, since time endpoints have zero mass. Convergence of the primitives is uniform by equicontinuity. All positions lie in a common pathwise compact set by page 10. Local Lipschitz continuity and Gronwall give uniform convergence of the paths. The running costs converge by the same weak-measure argument, then dominated convergence gives the limiting work $W_*$. Any such measure schedule can in turn be approximated weakly by pure controls by partitioning time and the menu, and assigning holds according to each block's masses. Hence this limit is a global minimum also among these measure schedules. If the control is a point mass almost everywhere it yields an ordinary optimum.
+
+\sub{Prior work and limits of the claim}
+The \href{https://github.com/OpenRSI-Foundation/openrsi-physics/blob/main/data/commons_founding.json}{catalog} specifies expert review. Related Commons submissions are \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/7}{\#7} (harmonic translation), \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/32}{\#32} (harmonic stiffness and a first-order grid guarantee) and \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/44}{\#44} (harmonic ordering and a rotated counterexample). The time discretizations differ. The estimates here do not imply a better rate at equal computational cost.
+
+The tilt theorem treats nonlinear spatial forces at finite amplitude. The general search is conditional on regularity and on work evaluation. No claim covers feedback, arbitrary singular or unbounded control families, or a universal ordering of settings. Neither submission nor priority is claimed.
+
+{\small
+\textbf{Literature consulted.} \href{https://arxiv.org/pdf/cond-mat/0701554}{Schmiedl and Seifert (2007)}, harmonic switching. \href{https://arxiv.org/pdf/2206.03937}{Naz\'e, Deffner and Bonan\c ca (2022)}, weak driving. \href{https://redwood.berkeley.edu/wp-content/uploads/2025/06/zhong2024beyond.pdf}{Zhong and DeWeese (2024)}, geometry and optimal transport. \href{https://www.rieger.uni-saarland.de/Paper/mohite_rieger_2025_5.pdf}{Mohite and Rieger (2026)}, finite-time optimal control. \href{https://arxiv.org/pdf/2603.11995}{Muratore-Ginanneschi and Sanders (2026)}, minimum-work transitions. The derivations here are self-contained apart from standard probability, analysis and stochastic calculus.}
+\end{document}

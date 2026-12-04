@@ -1,0 +1,9 @@
+epsilon=0 n= 200 W(b)=-1.5000000000
+epsilon=0 n= 400 W(b)=-1.5000000000
+epsilon=0 n= 800 W(b)=-1.5000000000
+epsilon=0 n=1600 W(b)=-1.5000000000
+epsilon=0.01 n= 200 W(b)=-1.4972099875
+epsilon=0.01 n= 400 W(b)=-1.4972092764
+epsilon=0.01 n= 800 W(b)=-1.4972090986
+epsilon=0.01 n=1600 W(b)=-1.4972090541
+Independent discretization is consistent with the analytic interval.

@@ -1,0 +1,10 @@
+Exact comparisons passed. Rounded diagnostics follow.
+Q upper 0.411494424573
+B upper 0.170125983848
+force error upper 0.000163576611676
+work loss upper 3.77677908998e-08
+midpoint bend lower 2.88199010513e-05
+minimum work lower -1.49730420118
+minimum work upper -1.49712429254
+All 729 repeated-label word tests passed in exact arithmetic.
+Checks of constants and identities only. No official machine checker.
